@@ -1,308 +1,235 @@
 # 🌿 AgriGuard AI
-
 <p align="center">
-  <img src="https://img.shields.io/badge/AgriGuard-AI%20Smart%20Farming-2E7D32?style=for-the-badge&logo=leaf" alt="AgriGuard AI">
-  <img src="https://img.shields.io/badge/Django-5.x-092E20?style=for-the-badge&logo=django" alt="Django">
-  <img src="https://img.shields.io/badge/Django%20REST%20Framework-API-A30000?style=for-the-badge&logo=django" alt="Django REST Framework">
-  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python" alt="Python">
-  <img src="https://img.shields.io/badge/SQLite-Development-003B57?style=for-the-badge&logo=sqlite" alt="SQLite">
-  <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker" alt="Docker">
-  <img src="https://img.shields.io/badge/PWA-Supported-5A0FC8?style=for-the-badge" alt="PWA">
+  <img src="https://img.shields.io/badge/AGRI-TECH-1D5C37?style=for-the-badge&labelColor=0B2418" alt="AgriTech" />
+  <img src="https://img.shields.io/badge/AI-SMART%20FARMING-6DAA45?style=for-the-badge&labelColor=16351F" alt="AI Smart Farming" />
+  <img src="https://img.shields.io/badge/Django-5%2B-0C4B33?style=for-the-badge&logo=django&logoColor=white" alt="Django" />
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/PWA-Ready-5A0FC8?style=for-the-badge" alt="PWA" />
 </p>
 
 <p align="center">
-  <b>An AI-powered precision agriculture platform for crop health, soil intelligence, weather awareness, farm records, and market decisions.</b>
+  <strong>From leaf to livelihood — one intelligent platform for smarter farming.</strong><br/>
+  Crop health • Soil insights • Weather awareness • Market intelligence • Farm management
 </p>
 
 <p align="center">
-  <a href="#-overview">Overview</a> •
-  <a href="#-features">Features</a> •
-  <a href="#-architecture">Architecture</a> •
-  <a href="#-tech-stack">Tech Stack</a> •
-  <a href="#-installation">Installation</a> •
-  <a href="#-api">API</a> •
-  <a href="#-deployment">Deployment</a>
+  <a href="https://github.com/KishanHP1808/crop-disease-detection"><strong>Explore the Code</strong></a>
+  &nbsp; · &nbsp;
+  <a href="#-quick-start"><strong>Get Started</strong></a>
+  &nbsp; · &nbsp;
+  <a href="#-system-architecture"><strong>Architecture</strong></a>
 </p>
 
 ---
 
-## 🌾 Overview
+## 🌱 The Idea
 
-**AgriGuard AI** is a full-stack smart farming platform built with **Django** and **Django REST Framework**.
+**AgriGuard AI** is a full-stack smart agriculture platform built to bring useful farm workflows together in one place. It combines crop disease guidance, soil-health insights, weather-aware recommendations, market information, farm records, government scheme references, and expert discovery in a farmer-oriented web experience.
 
-The application brings multiple agricultural workflows into one platform:
+Instead of treating crop disease detection as an isolated demo, AgriGuard connects crop-health information with the everyday decisions around growing, managing, and selling crops.
 
-- 📷 Crop disease detection from leaf images
-- 🧪 Soil health and NPK analysis
-- 🌦️ Weather information and spray-safety guidance
-- 📈 Agricultural market-price tracking
-- 🏛️ Government agriculture scheme discovery
-- 🤖 Farmer-focused AI chatbot
-- 👨‍🌾 Farm, field, and financial record management
-- 👨‍🔬 Agriculture expert discovery and appointment booking
-- 📍 Agriculture shop, diagnostic, storage, and market locations
-- 📱 Progressive Web App support
-- 🐳 Docker-based deployment
+> **Project goal:** make agricultural information easier to access and help farmers make better-informed decisions with practical digital tools.
 
-The project is designed as a practical smart-agriculture application rather than a standalone machine-learning demo.
+## 🌾 What You Can Do
 
----
+<table>
+  <tr>
+    <td width="50%">
+      <h3>🍃 Crop Health & Disease Guidance</h3>
+      Submit a leaf image for a diagnostic report with disease information, confidence estimate, severity, symptoms, potential causes, treatment guidance, and prevention tips. Printable report support is included.
+    </td>
+    <td width="50%">
+      <h3>🧪 Soil Health Intelligence</h3>
+      Review nitrogen, phosphorus, potassium, pH, organic carbon, and moisture inputs to receive soil-health scoring and nutrient-oriented recommendations.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <h3>🌦️ Weather-Aware Farming</h3>
+      Access weather-related information, field suitability guidance, spray-safety support, and alerts for changing conditions.
+    </td>
+    <td width="50%">
+      <h3>📈 Market & Selling Insights</h3>
+      Explore crop and mandi information, current and previous prices, price movement, demand levels, and suggested selling-day guidance.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <h3>🏛️ Government Scheme Discovery</h3>
+      Browse agriculture scheme information, eligibility details, required documents, deadlines, funding notes, and application links.
+    </td>
+    <td width="50%">
+      <h3>🤖 Farmer Assistant</h3>
+      Use the agriculture-focused chatbot interface for questions about crop diseases, treatment options, weather and spray safety, and schemes.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <h3>🚜 Farm, Field & Finance Records</h3>
+      Maintain farm and field details, crop assignments, planting dates, and records for income, expenses, inputs, labour, equipment, and harvests.
+    </td>
+    <td width="50%">
+      <h3>🧑‍🌾 Experts & Local Services</h3>
+      Discover agriculture experts and service locations such as agriculture shops, diagnostic facilities, markets, warehouses, and cold storage.
+    </td>
+  </tr>
+</table>
 
-## ✨ Features
+### More platform capabilities
 
-### 🔬 AI Crop Disease Detection
-Upload or capture a crop-leaf image and generate a disease report containing:
+- 🔐 User accounts and JWT/session authentication support
+- 📊 Dashboard analytics and farm-related data views
+- 🧾 PDF reporting for crop diagnosis
+- 📱 Progressive Web App manifest and service worker
+- 🗺️ Map-oriented location experiences
+- 🛠️ Django admin support for application data
+- 🐳 Docker and Docker Compose configuration
+- ☁️ Gunicorn and Render deployment configuration
 
-- Detected disease
-- Confidence score
-- Severity classification
-- Affected-area estimate
-- Symptoms and probable causes
-- Organic treatment suggestions
-- Chemical treatment guidance
-- Recommended agricultural inputs
-- Prevention tips
-- Recovery-time estimate
-- Printable PDF report
+## 🧠 System Architecture
 
-The disease knowledge base is maintained in the backend and is connected to the diagnostic workflow.
+AgriGuard AI follows a layered web-application design: the browser UI communicates with Django views and REST endpoints, application services process agricultural workflows, and Django models persist user and farm data.
 
-### 🧪 Soil Health Intelligence
-The soil module evaluates:
+```mermaid
+flowchart TB
+    FARMER(["👩‍🌾 Farmer / Administrator"])
 
-- Nitrogen (N)
-- Phosphorus (P)
-- Potassium (K)
-- Soil pH
-- Organic carbon
-- Moisture
+    subgraph CLIENT["🌿 Presentation Layer"]
+      UI["Responsive Web Interface<br/>HTML · CSS · JavaScript"]
+      PWA["PWA Shell<br/>Manifest · Service Worker"]
+      CHARTS["Charts & Location Views"]
+    end
 
-It generates a soil-health score and recommendations based on nutrient and pH levels.
+    subgraph APP["⚙️ Django Application Layer"]
+      DJANGO["Django Views · Templates · URL Routing"]
+      AUTH["Authentication<br/>JWT · Session"]
+      API["Django REST Framework<br/>Serializers · API Endpoints"]
+    end
 
-### 🌤️ Weather & Field Suitability
-The platform provides weather-related agricultural assistance, including:
+    subgraph SERVICES["🧠 Domain & Intelligence Services"]
+      DISEASE["Crop Disease Guidance<br/>Image Handling · Knowledge Base"]
+      SOIL["Soil Health Analysis"]
+      WEATHER["Weather & Field Guidance"]
+      MARKET["Market Prices & Schemes"]
+      FARM["Farm · Field · Finance Records"]
+      EXPERT["Expert & Location Services"]
+      CHAT["Agriculture Assistant"]
+      REPORT["PDF Diagnostic Reports"]
+    end
 
-- Current weather information
-- Forecast-oriented data
-- Weather-based crop/field suitability
-- Spray-safety guidance
-- Extreme-condition alerts
+    subgraph DATA["🗄️ Persistence Layer"]
+      MODELS["Django ORM · Application Models"]
+      DB[("SQLite Database<br/>Development Configuration")]
+      MEDIA[("Uploaded Media<br/>Disease Scan Files")]
+    end
 
-### 📊 Agricultural Market Prices
-Farmers can manage and view crop-market information such as:
+    EXT["External / Configured Services<br/>Weather API · Email SMTP"]
 
-- Market/mandi name
-- Crop
-- State
-- Current price
-- Previous price
-- Percentage change
-- Demand level
-- Suggested selling day
+    FARMER --> UI
+    FARMER --> PWA
+    UI <--> DJANGO
+    UI <--> API
+    PWA --- UI
+    CHARTS --- UI
+    DJANGO <--> AUTH
+    DJANGO <--> API
+    API --> DISEASE
+    API --> SOIL
+    API --> WEATHER
+    API --> MARKET
+    API --> FARM
+    API --> EXPERT
+    API --> CHAT
+    DISEASE --> REPORT
+    DISEASE --> MEDIA
+    DISEASE --> MODELS
+    SOIL --> MODELS
+    MARKET --> MODELS
+    FARM --> MODELS
+    EXPERT --> MODELS
+    CHAT --> EXT
+    WEATHER <--> EXT
+    MODELS --> DB
 
-### 🏛️ Government Schemes
-The platform stores agricultural government schemes with:
+    classDef user fill:#173D2A,stroke:#65A96E,color:#FFFFFF,stroke-width:2px;
+    classDef client fill:#E6F4E7,stroke:#43865A,color:#173D2A,stroke-width:1.5px;
+    classDef app fill:#DCEBFA,stroke:#4779AD,color:#102F50,stroke-width:1.5px;
+    classDef intelligence fill:#F6EBCB,stroke:#B48A32,color:#4D3710,stroke-width:1.5px;
+    classDef data fill:#E8E3F8,stroke:#7866B2,color:#2F2459,stroke-width:1.5px;
+    classDef external fill:#FBE2D9,stroke:#B65B3D,color:#5D2417,stroke-width:1.5px;
 
-- Scheme title
-- Category
-- Eligibility
-- Required documents
-- Funding information
-- Deadline
-- Application URL
-- State coverage
-- Bookmark support
-
-### 🤖 AI Farmer Assistant
-The chatbot can respond to common agriculture-related questions and provide guidance on:
-
-- Crop diseases
-- Organic remedies
-- Fungicides and pesticides
-- Crop-specific treatments
-- Weather and spray safety
-- Government schemes
-
-### 👨‍🌾 Farm & Field Management
-Users can maintain:
-
-- Multiple farms
-- Farm area and soil type
-- Village/state
-- GPS coordinates
-- Individual fields
-- Crops assigned to fields
-- Planting dates
-- QR identifiers
-
-### 💰 Farm Financial Records
-The farm-record module supports entries for:
-
-- Income
-- Expenses
-- Harvest yield
-- Seeds
-- Fertilizers
-- Pesticides
-- Equipment rental
-- Worker/labor costs
-
-### 👨‍🔬 Expert Consultation
-Experts can have profiles containing:
-
-- Specialization
-- Qualification
-- Experience
-- Rating
-- Consultation fee
-- Availability
-
-Farmers can create appointments and store meeting links.
-
-### 📍 Agriculture Location Services
-The platform supports locations for:
-
-- Agriculture stores
-- Plant hospitals / diagnostic labs
-- Warehouses
-- Cold-storage facilities
-- Markets / mandis
-
-### 📱 Progressive Web App
-The project includes PWA support through:
-
-- Web app manifest
-- Service worker
-- Installable app metadata
-- Cached front-end assets
-
-An Android APK download endpoint is also included in the application.
-
----
-
-## 🧠 Architecture
-
-```text
-┌──────────────────────────────────────────────────────────┐
-│                    AgriGuard AI UI                       │
-│     HTML + CSS + Vanilla JavaScript + Chart.js + Maps   │
-└────────────────────────────┬─────────────────────────────┘
-                             │
-                             ▼
-┌──────────────────────────────────────────────────────────┐
-│                 Django Application Layer                 │
-│                  Views + Templates + Auth               │
-└────────────────────────────┬─────────────────────────────┘
-                             │
-                             ▼
-┌──────────────────────────────────────────────────────────┐
-│                Django REST Framework API                 │
-│        Auth • Disease • Soil • Weather • Market         │
-│       Schemes • Farms • Experts • Chatbot • Records     │
-└───────────────┬───────────────────┬──────────────────────┘
-                │                   │
-                ▼                   ▼
-        ┌───────────────┐   ┌─────────────────┐
-        │ AI / Disease  │   │ External Data   │
-        │ Engine        │   │ & Services      │
-        └───────┬───────┘   └────────┬────────┘
-                │                    │
-                └──────────┬─────────┘
-                           ▼
-                  ┌──────────────────┐
-                  │ Database Layer   │
-                  │ SQLite / Postgres│
-                  └──────────────────┘
+    class FARMER user;
+    class UI,PWA,CHARTS client;
+    class DJANGO,AUTH,API app;
+    class DISEASE,SOIL,WEATHER,MARKET,FARM,EXPERT,CHAT,REPORT intelligence;
+    class MODELS,DB,MEDIA data;
+    class EXT external;
 ```
 
----
+### 🔁 Example: crop-diagnosis journey
 
-## 🛠️ Tech Stack
+```mermaid
+sequenceDiagram
+    actor Farmer
+    participant Browser as AgriGuard Interface
+    participant Django as Django / API
+    participant Engine as Disease Guidance Engine
+    participant DB as Database & Media
 
-| Layer | Technology |
+    Farmer->>Browser: Upload or capture leaf image
+    Browser->>Django: Submit image for analysis
+    Django->>Engine: Validate and process image
+    Engine->>DB: Access crop and disease reference data
+    Engine-->>Django: Return diagnostic guidance
+    Django->>DB: Save report and related scan data
+    Django-->>Browser: Return diagnosis and recommendations
+    Browser-->>Farmer: Display results and report options
+```
+
+> **Implementation note:** the current disease engine includes image-processing heuristics and a curated disease knowledge base. A trained deep-learning model should only be claimed once it has been integrated and evaluated. Weather results and other connected services may depend on environment configuration and network access.
+
+## 🧰 Technology Stack
+
+| Area | Technologies |
 |---|---|
-| Backend | Python, Django 5+, Django REST Framework |
-| Authentication | JWT + Session Authentication |
-| Image Processing | Pillow |
-| Reporting | ReportLab |
-| Database | SQLite for development, PostgreSQL-ready deployment |
-| Frontend | HTML, CSS, Vanilla JavaScript |
-| Charts | Chart.js |
-| Maps | Leaflet |
-| Server | Gunicorn |
-| Deployment | Docker, Docker Compose, Render configuration |
-| Progressive Web App | Web App Manifest + Service Worker |
+| Language | Python 3.11+ |
+| Web framework | Django 5+, Django REST Framework |
+| Authentication | SimpleJWT, Django sessions |
+| Image processing | Pillow |
+| Data persistence | Django ORM, SQLite by default |
+| Reports | ReportLab |
+| Frontend | HTML, CSS, JavaScript |
+| Visualization & maps | Chart.js / Leaflet-style map UI components |
+| Static & media | Django static files and media storage |
+| Production server | Gunicorn |
+| Containerization | Docker, Docker Compose |
+| Deployment configuration | Render |
+| Progressive web app | Web manifest and service worker |
 
----
+## 🚀 Quick Start
 
-## 📁 Project Structure
+### Requirements
 
-```text
-crop-disease-detection/
-│
-├── agriguard_backend/       # Django project configuration
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-│
-├── api/                     # Main application and REST API
-│   ├── ai_engine.py         # Disease/AI engine
-│   ├── models.py            # Database models
-│   ├── serializers.py       # DRF serializers
-│   ├── views.py             # API/business logic
-│   ├── urls.py              # API routes
-│   ├── admin.py
-│   ├── signals.py
-│   └── migrations/
-│
-├── templates/
-│   ├── index.html
-│   └── admin_portal.html
-│
-├── static/
-│   ├── css/
-│   │   └── styles.css
-│   ├── js/
-│   │   └── app.js
-│   ├── images/
-│   ├── downloads/
-│   └── manifest.json
-│
-├── media/
-│   └── disease_scans/
-│
-├── requirements.txt
-├── manage.py
-├── Dockerfile
-├── docker-compose.yml
-├── render.yaml
-├── Procfile
-├── manifest.json
-└── sw.js
-```
+- Python 3.11 or compatible Python version
+- Git
+- pip
 
----
-
-## 🚀 Installation
-
-### 1. Clone the repository
+### 1. Clone the project
 
 ```bash
 git clone https://github.com/KishanHP1808/crop-disease-detection.git
 cd crop-disease-detection
 ```
 
-### 2. Create a virtual environment
+### 2. Create and activate a virtual environment
 
-**Windows**
-
+**Windows PowerShell**
 ```powershell
 python -m venv .venv
-.venv\Scripts\activate
+.venv\Scripts\Activate.ps1
 ```
 
 **Linux / macOS**
-
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -315,271 +242,145 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4. Apply migrations
+### 4. Prepare the database
 
 ```bash
 python manage.py migrate
 ```
 
-### 5. Seed application data
+### 5. Create an administrator account (optional)
 
 ```bash
-python manage.py seed_data
+python manage.py createsuperuser
 ```
 
-### 6. Collect static files
-
-```bash
-python manage.py collectstatic --noinput
-```
-
-### 7. Start the development server
+### 6. Run the application
 
 ```bash
 python manage.py runserver
 ```
 
-Open:
+Open **http://127.0.0.1:8000/** in your browser.
 
-```text
-http://127.0.0.1:8000/
-```
-
----
-
-## 🔐 Environment Variables
-
-The project reads optional configuration from environment variables.
-
-Example:
-
-```env
-DEBUG=True
-SECRET_KEY=your-secret-key
-
-OPENWEATHER_API_KEY=your_openweather_api_key
-
-EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
-EMAIL_HOST=smtp.gmail.com
-EMAIL_PORT=587
-EMAIL_USE_TLS=True
-EMAIL_HOST_USER=your_email@gmail.com
-EMAIL_HOST_PASSWORD=your_app_password
-DEFAULT_FROM_EMAIL=AgriGuard AI Platform <your_email@gmail.com>
-```
-
-> **Security:** Never commit real API keys, passwords, or production secrets to GitHub. Use environment variables or your hosting provider's secret-management system.
-
----
-
-## 📡 REST API
-
-The API is organized under the Django REST Framework application.
-
-### Authentication
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/api/auth/register/` | Register user |
-| POST | `/api/auth/login/` | Login and obtain JWT tokens |
-| POST | `/api/auth/otp-verify/` | Verify OTP |
-| POST | `/api/auth/verify-admin-pin/` | Verify admin PIN |
-| GET | `/api/auth/me/` | Get current user |
-
-### AI & Agriculture Services
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/api/detect-disease/` | Analyze crop image |
-| GET | `/api/report-pdf/<id>/` | Generate printable diagnosis report |
-| POST | `/api/soil-health/` | Calculate soil-health recommendations |
-| GET | `/api/weather/` | Weather information |
-| GET | `/api/weather/suitability/` | Weather suitability information |
-| POST | `/api/chatbot/` | Ask the agriculture assistant |
-| GET | `/api/analytics/` | Dashboard analytics |
-| GET | `/api/redzone-status/` | Check alert/red-zone status |
-| GET | `/api/download/apk/` | Download Android package endpoint |
-
-### REST Resources
-
-| Resource | Base Endpoint |
-|---|---|
-| Crops | `/api/crops/` |
-| Diseases | `/api/diseases/` |
-| Farms | `/api/farms/` |
-| Fields | `/api/fields/` |
-| Market Prices | `/api/market-prices/` |
-| Government Schemes | `/api/schemes/` |
-| Experts | `/api/experts/` |
-| Appointments | `/api/appointments/` |
-| Agriculture Shops | `/api/shops/` |
-| Farm Records | `/api/farm-records/` |
-
-> Note: The Django project mounts the API application under the project's main URL configuration. Check `agriguard_backend/urls.py` if you change the API prefix.
-
----
+The Django admin is available at **http://127.0.0.1:8000/admin/** after you create a superuser.
 
 ## 🐳 Run with Docker
 
-### Docker Compose
+The repository includes a Dockerfile and Compose configuration.
 
 ```bash
 docker compose up --build
 ```
 
-Then open:
+Then open **http://localhost:8000/**.
 
-```text
-http://localhost:8000/
+Before using a production deployment, configure secrets securely, use a production-grade database setup, and review the Compose environment values rather than using development credentials.
+
+## ⚙️ Configuration
+
+Weather and email integrations can be configured through environment variables. Available examples include:
+
+```env
+OPENWEATHER_API_KEY=your_weather_api_key
+
+EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USE_TLS=True
+EMAIL_HOST_USER=your_email@example.com
+EMAIL_HOST_PASSWORD=your_email_app_password
+DEFAULT_FROM_EMAIL=AgriGuard AI <your_email@example.com>
 ```
 
-The repository includes a Docker setup with a web service and PostgreSQL service for containerized deployment.
+For production, also set a secure Django secret key, disable debug mode, restrict allowed hosts, and configure database credentials and static/media storage for the target hosting provider.
 
----
+**Security note:** never commit API keys, email passwords, production secrets, or real user data to source control. Keep secrets in deployment environment settings and rotate any credential that has been exposed.
 
-## ☁️ Render Deployment
+## 🗺️ Main Application Areas
 
-The repository includes:
+| Module | Purpose |
+|---|---|
+| Disease diagnosis | Image-based crop-disease guidance and reports |
+| Soil health | Nutrient and pH-oriented soil insights |
+| Weather | Weather information and field/spray guidance |
+| Market intelligence | Crop prices and market-related information |
+| Schemes | Agricultural scheme reference data |
+| Farmer assistant | Agriculture-focused question-and-answer interface |
+| Farm and fields | Farm profiles, field details, crop assignments |
+| Farm records | Income, expenses, inputs, and harvest records |
+| Expert consultation | Expert profiles and appointment records |
+| Local services | Agriculture shops, labs, warehouses, and market locations |
+| Administration | Django admin and application-data management |
 
-- `render.yaml`
-- `Procfile`
-- `Dockerfile`
+## 📡 API Overview
 
-The Render configuration installs dependencies, runs migrations, and starts the application with Gunicorn.
+The API is mounted under `/api/v1/`. Example routes defined by the application include:
 
-Typical build command:
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/api/v1/auth/register/` | POST | Register an account |
+| `/api/v1/auth/login/` | POST | Authenticate |
+| `/api/v1/auth/me/` | GET | Current-user information |
+| `/api/v1/detect-disease/` | POST | Submit an image for disease guidance |
+| `/api/v1/report-pdf/<id>/` | GET | Retrieve a diagnostic PDF |
+| `/api/v1/soil-health/` | POST | Evaluate soil information |
+| `/api/v1/weather/` | GET | Retrieve weather information |
+| `/api/v1/chatbot/` | POST | Ask the agriculture assistant |
+| `/api/v1/farms/` | GET / POST | Work with farm records |
+| `/api/v1/market-prices/` | GET | Browse market-price data |
+| `/api/v1/schemes/` | GET | Browse scheme information |
+| `/api/v1/experts/` | GET | Browse expert profiles |
 
-```bash
-pip install -r requirements.txt && python manage.py migrate
-```
+Endpoints and accepted parameters can change as the project evolves. Refer to `api/urls.py` and the associated views for the current implementation.
 
-Typical start command:
+## 🌍 Deployment
 
-```bash
-gunicorn agriguard_backend.wsgi:application --bind 0.0.0.0:$PORT
-```
+The repository contains deployment configuration for **Render** and **Docker**. The Render setup uses the requirements file, applies Django migrations, and serves the application with Gunicorn.
 
----
+A production deployment should include:
 
-## 🔄 Application Flow
+- A strong environment-managed Django secret key
+- `DEBUG=False` and explicit allowed hosts
+- A persistent production database
+- A reliable strategy for uploaded media and collected static files
+- Correct CORS/CSRF and HTTPS settings
+- Secure email and weather API credentials
+- Backups, logging, and monitoring
 
-```text
-User
-  │
-  ├── Uploads crop image
-  │          │
-  │          ▼
-  │    Disease Detection Engine
-  │          │
-  │          ▼
-  │    Diagnostic Report
-  │          │
-  │          ├── Disease
-  │          ├── Confidence
-  │          ├── Severity
-  │          ├── Treatment
-  │          └── Prevention
-  │
-  ├── Checks soil values ──────► Soil Health Engine
-  │
-  ├── Checks weather ──────────► Weather Service
-  │
-  ├── Checks crop prices ──────► Market Module
-  │
-  ├── Finds schemes ───────────► Government Scheme Module
-  │
-  ├── Talks to assistant ──────► Agriculture Chatbot
-  │
-  └── Manages farm data ───────► Farm & Finance Modules
-```
+## 🛣️ Roadmap
 
----
+Potential next steps for AgriGuard AI:
 
-## 📊 Core Data Models
+- Integrate and evaluate a trained crop-disease classification model
+- Add model-quality metrics and a benchmark dataset
+- Expand language support for local farming communities
+- Add richer price data integrations and freshness indicators
+- Improve offline-first workflows for low-connectivity regions
+- Add notifications for important weather and crop-health events
+- Expand automated tests, API documentation, and CI/CD
+- Strengthen granular access control and production observability
 
-The backend defines models for:
+## ⚠️ Responsible Use
 
-- Users and roles
-- Farms
-- Fields
-- Crops
-- Diseases
-- Disease reports
-- Soil records
-- Weather records
-- Market prices
-- Government schemes
-- Scheme bookmarks
-- Soil-health records
-- Expert profiles
-- Appointments
-- Agriculture shops
-- Farm records
-- Audit logs
-
-These models allow the application to combine disease intelligence with farm, field, financial, and agricultural-support data.
-
----
-
-## 🎯 Use Cases
-
-AgriGuard AI can be used as:
-
-- A smart-farming prototype for academic projects
-- A precision-agriculture demonstration
-- A crop-health monitoring platform
-- A Django + REST API portfolio project
-- A foundation for a farmer-support mobile/PWA application
-- A base for integrating trained computer-vision models later
-
----
-
-## 🔮 Future Improvements
-
-Potential next steps include:
-
-- Replace heuristic disease detection with a trained CNN/ViT model
-- Add model evaluation metrics and confusion matrices
-- Introduce role-based permissions across all API resources
-- Add PostgreSQL as the standard production database
-- Add automated tests and CI/CD
-- Improve multilingual speech interaction
-- Add image segmentation for more precise affected-area estimation
-- Add real-time crop-price APIs
-- Add push notifications for weather and crop-health alerts
-- Add stronger API documentation with OpenAPI / Swagger
-- Add production observability, logging, and monitoring
-
----
-
-## ⚠️ Disclaimer
-
-AgriGuard AI is an educational and software-development project. Disease detection and treatment information should not be treated as a substitute for diagnosis by a qualified agricultural professional. Pesticide and fertilizer decisions should follow local regulations, product labels, and expert guidance.
-
----
+AgriGuard AI is an educational and software-development project. Its outputs are informational and should not replace field inspection or guidance from a qualified agricultural expert. Disease suggestions may be inaccurate; verify diagnoses before acting. Always follow local rules, product labels, and professional advice when applying fertilizers or crop-protection products.
 
 ## 👨‍💻 Author
 
-**Kishan H.P**
+**Kishan H.P**  
+Frontend & Web Developer | AI/ML Project Builder
 
-Frontend & Web Development • AI/ML Projects • UI/UX
-
-GitHub: [@KishanHP1808](https://github.com/KishanHP1808)
-
----
-
-## ⭐ Support the Project
-
-If you find this project useful:
-
-- ⭐ Star the repository
-- 🍴 Fork it
-- 🐛 Open an issue
-- 💡 Suggest improvements
-- 🔧 Submit a pull request
+- GitHub: [@KishanHP1808](https://github.com/KishanHP1808)
+- Project: [AgriGuard AI — Crop Disease Detection](https://github.com/KishanHP1808/crop-disease-detection)
 
 ---
 
 <p align="center">
-  Built with 🌿 Python, Django, REST APIs, and AI for smarter agriculture.
+  <strong>🌾 Better information. Healthier crops. Smarter farming.</strong><br/>
+  Built with care for the future of agriculture.
+</p>
+
+<p align="center">
+  <a href="https://github.com/KishanHP1808/crop-disease-detection">⭐ Star the repository</a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/KishanHP1808/crop-disease-detection/issues">Report an issue</a>
 </p>
