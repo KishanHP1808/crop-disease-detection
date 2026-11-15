@@ -1,0 +1,285 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net: Default-Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isSignedIn()
+        && request.auth.uid == userId
+        && request.auth.token.email_verified == true;
+    }
+
+    // 3. Entity Validation Blueprints (No existing() or diff() inside helpers)
+    function isValidUserProfile(data) {
+      return data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 512))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCrop(data) {
+      return data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && (!('scientificName' in data) || (data.scientificName is string && data.scientificName.size() <= 140))
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 80
+        && data.majorStates is list && data.majorStates.size() >= 1 && data.majorStates.size() <= 35
+        && data.majorStates[0] is string && data.majorStates[0].size() >= 1 && data.majorStates[0].size() <= 64
+        && (!('season' in data) || (data.season is string && data.season.size() <= 64))
+        && (!('soilAndClimate' in data) || (data.soilAndClimate is string && data.soilAndClimate.size() <= 400))
+        && (!('mainUses' in data) || (data.mainUses is string && data.mainUses.size() <= 400))
+        && (!('description' in data) || (data.description is string && data.description.size() <= 800))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDisease(data) {
+      return data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.cropName is string && data.cropName.size() >= 1 && data.cropName.size() <= 120
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 140
+        && data.scientificName is string && data.scientificName.size() >= 1 && data.scientificName.size() <= 140
+        && data.symptoms is string && data.symptoms.size() >= 1 && data.symptoms.size() <= 600
+        && (!('causes' in data) || (data.causes is string && data.causes.size() <= 400))
+        && (!('organicTreatment' in data) || (data.organicTreatment is string && data.organicTreatment.size() <= 500))
+        && (!('chemicalTreatment' in data) || (data.chemicalTreatment is string && data.chemicalTreatment.size() <= 500))
+        && (!('requiredPesticide' in data) || (data.requiredPesticide is string && data.requiredPesticide.size() <= 200))
+        && (!('requiredFertilizer' in data) || (data.requiredFertilizer is string && data.requiredFertilizer.size() <= 200))
+        && data.recoveryDays is int && data.recoveryDays >= 1 && data.recoveryDays <= 365
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSoil(data) {
+      return data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.locationName is string && data.locationName.size() >= 1 && data.locationName.size() <= 160
+        && data.soilType is string && data.soilType.size() >= 1 && data.soilType.size() <= 120
+        && data.phLevel is number && data.phLevel >= 0 && data.phLevel <= 14
+        && data.organicCarbonPct is number && data.organicCarbonPct >= 0 && data.organicCarbonPct <= 100
+        && data.nitrogenLevel is string && data.nitrogenLevel.size() >= 1 && data.nitrogenLevel.size() <= 40
+        && data.phosphorusLevel is string && data.phosphorusLevel.size() >= 1 && data.phosphorusLevel.size() <= 40
+        && data.potassiumLevel is string && data.potassiumLevel.size() >= 1 && data.potassiumLevel.size() <= 40
+        && (!('drainageQuality' in data) || (data.drainageQuality is string && data.drainageQuality.size() <= 80))
+        && (!('commonSoilDiseases' in data) || (data.commonSoilDiseases is string && data.commonSoilDiseases.size() <= 300))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMarketPrice(data) {
+      return data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.cropName is string && data.cropName.size() >= 1 && data.cropName.size() <= 120
+        && data.marketName is string && data.marketName.size() >= 1 && data.marketName.size() <= 140
+        && data.state is string && data.state.size() >= 1 && data.state.size() <= 80
+        && data.pricePerQuintal is number && data.pricePerQuintal > 0 && data.pricePerQuintal <= 10000000
+        && data.prevPrice is number && data.prevPrice > 0 && data.prevPrice <= 10000000
+        && data.priceChangePct is number && data.priceChangePct >= -100 && data.priceChangePct <= 10000
+        && data.demandLevel is string && data.demandLevel in ['HIGH', 'MEDIUM', 'LOW']
+        && (!('bestSellDay' in data) || (data.bestSellDay is string && data.bestSellDay.size() <= 40))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedPlace(data) {
+      return data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.placeId is string && data.placeId.size() >= 1 && data.placeId.size() <= 160
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.regionState is string && data.regionState.size() >= 1 && data.regionState.size() <= 80
+        && data.latitude is number && data.latitude >= -90 && data.latitude <= 90
+        && data.longitude is number && data.longitude >= -180 && data.longitude <= 180
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 500))
+        && (!('mapsUri' in data) || (data.mapsUri is string && data.mapsUri.size() <= 512))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 4. User Profile Collection (PII-Isolated, No List Queries)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isVerifiedOwner(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == userId
+        && incoming().keys().hasAll(['uid', 'email', 'displayName', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['uid', 'email', 'displayName', 'photoURL', 'createdAt', 'updatedAt'])
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'photoURL', 'updatedAt']);
+
+      allow delete: if false;
+
+      // 5. User Custom Crops Subcollection
+      match /crops/{cropId} {
+        allow get: if isValidId(userId) && isValidId(cropId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+        allow list: if isValidId(userId) && isVerifiedOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(cropId)
+          && isValidCrop(incoming())
+          && incoming().ownerId == request.auth.uid
+          && incoming().keys().hasAll(['ownerId', 'name', 'category', 'majorStates', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'name', 'scientificName', 'category', 'majorStates', 'season', 'soilAndClimate', 'mainUses', 'description', 'createdAt', 'updatedAt'])
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(cropId)
+          && isValidCrop(incoming())
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'scientificName', 'category', 'majorStates', 'season', 'soilAndClimate', 'mainUses', 'description', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && isValidId(cropId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+      }
+
+      // 6. User Custom Diseases Subcollection
+      match /diseases/{diseaseId} {
+        allow get: if isValidId(userId) && isValidId(diseaseId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+        allow list: if isValidId(userId) && isVerifiedOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(diseaseId)
+          && isValidDisease(incoming())
+          && incoming().ownerId == request.auth.uid
+          && incoming().keys().hasAll(['ownerId', 'cropName', 'name', 'scientificName', 'symptoms', 'recoveryDays', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'cropName', 'name', 'scientificName', 'symptoms', 'causes', 'organicTreatment', 'chemicalTreatment', 'requiredPesticide', 'requiredFertilizer', 'recoveryDays', 'createdAt', 'updatedAt'])
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(diseaseId)
+          && isValidDisease(incoming())
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['cropName', 'name', 'scientificName', 'symptoms', 'causes', 'organicTreatment', 'chemicalTreatment', 'requiredPesticide', 'requiredFertilizer', 'recoveryDays', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && isValidId(diseaseId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+      }
+
+      // 7. User Custom Soils Subcollection
+      match /soils/{soilId} {
+        allow get: if isValidId(userId) && isValidId(soilId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+        allow list: if isValidId(userId) && isVerifiedOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(soilId)
+          && isValidSoil(incoming())
+          && incoming().ownerId == request.auth.uid
+          && incoming().keys().hasAll(['ownerId', 'locationName', 'soilType', 'phLevel', 'organicCarbonPct', 'nitrogenLevel', 'phosphorusLevel', 'potassiumLevel', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'locationName', 'soilType', 'phLevel', 'organicCarbonPct', 'nitrogenLevel', 'phosphorusLevel', 'potassiumLevel', 'drainageQuality', 'commonSoilDiseases', 'createdAt', 'updatedAt'])
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(soilId)
+          && isValidSoil(incoming())
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['locationName', 'soilType', 'phLevel', 'organicCarbonPct', 'nitrogenLevel', 'phosphorusLevel', 'potassiumLevel', 'drainageQuality', 'commonSoilDiseases', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && isValidId(soilId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+      }
+
+      // 8. User Custom APMC Market Prices Subcollection
+      match /marketPrices/{priceId} {
+        allow get: if isValidId(userId) && isValidId(priceId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+        allow list: if isValidId(userId) && isVerifiedOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(priceId)
+          && isValidMarketPrice(incoming())
+          && incoming().ownerId == request.auth.uid
+          && incoming().keys().hasAll(['ownerId', 'cropName', 'marketName', 'state', 'pricePerQuintal', 'prevPrice', 'priceChangePct', 'demandLevel', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'cropName', 'marketName', 'state', 'pricePerQuintal', 'prevPrice', 'priceChangePct', 'demandLevel', 'bestSellDay', 'createdAt', 'updatedAt'])
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(priceId)
+          && isValidMarketPrice(incoming())
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['cropName', 'marketName', 'state', 'pricePerQuintal', 'prevPrice', 'priceChangePct', 'demandLevel', 'bestSellDay', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && isValidId(priceId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+      }
+
+      // 9. User Saved Google Maps Field Locations Subcollection
+      match /savedPlaces/{placeId} {
+        allow get: if isValidId(userId) && isValidId(placeId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+        allow list: if isValidId(userId) && isVerifiedOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(placeId)
+          && isValidSavedPlace(incoming())
+          && incoming().ownerId == request.auth.uid
+          && incoming().keys().hasAll(['ownerId', 'placeId', 'title', 'regionState', 'latitude', 'longitude', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'placeId', 'title', 'regionState', 'latitude', 'longitude', 'notes', 'mapsUri', 'createdAt', 'updatedAt'])
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(placeId)
+          && isValidSavedPlace(incoming())
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['placeId', 'title', 'regionState', 'latitude', 'longitude', 'notes', 'mapsUri', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && isValidId(placeId) && isVerifiedOwner(userId) && existing().ownerId == request.auth.uid;
+      }
+    }
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private authenticated user profile synced from Google Sign-In.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching document ID."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Verified Google account email address."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "User display name."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 512,
+          "description": "Optional avatar URL from Google profile."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "CustomCrop": {
+      "title": "Custom Crop Record",
+      "description": "User-imported or manually entered crop dataset record persisted in Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "scientificName": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "majorStates": {
+          "type": "array",
+          "description": "Bounded list of up to 35 Indian states/regions."
+        },
+        "season": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "soilAndClimate": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "mainUses": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "category", "majorStates", "createdAt", "updatedAt"]
+    },
+    "CustomDisease": {
+      "title": "Custom Crop Disease",
+      "description": "User-added crop pathology record synced with Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cropName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "scientificName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "symptoms": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "causes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "organicTreatment": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "chemicalTreatment": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "requiredPesticide": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "requiredFertilizer": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "recoveryDays": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "cropName", "name", "scientificName", "symptoms", "recoveryDays", "createdAt", "updatedAt"]
+    },
+    "CustomSoil": {
+      "title": "Custom Soil Profile",
+      "description": "User-added regional agro-climatic soil profile synced with Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "locationName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "soilType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phLevel": {
+          "type": "number"
+        },
+        "organicCarbonPct": {
+          "type": "number"
+        },
+        "nitrogenLevel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "phosphorusLevel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "potassiumLevel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "drainageQuality": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "commonSoilDiseases": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "locationName", "soilType", "phLevel", "organicCarbonPct", "nitrogenLevel", "phosphorusLevel", "potassiumLevel", "createdAt", "updatedAt"]
+    },
+    "CustomMarketPrice": {
+      "title": "Custom APMC Market Price",
+      "description": "User-added mandi market rate entry synced with Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cropName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "marketName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "pricePerQuintal": {
+          "type": "number"
+        },
+        "prevPrice": {
+          "type": "number"
+        },
+        "priceChangePct": {
+          "type": "number"
+        },
+        "demandLevel": {
+          "type": "string",
+          "enum": ["HIGH", "MEDIUM", "LOW"]
+        },
+        "bestSellDay": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "cropName", "marketName", "state", "pricePerQuintal", "prevPrice", "priceChangePct", "demandLevel", "createdAt", "updatedAt"]
+    },
+    "SavedPlace": {
+      "title": "Saved Field Location",
+      "description": "User-bookmarked agricultural center, mandi, or soil hub referenced by Google Place ID and coordinates.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "placeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "regionState": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "mapsUri": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "placeId", "title", "regionState", "latitude", "longitude", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile isolated per authenticated UID."
+    },
+    "/users/{userId}/crops/{cropId}": {
+      "schema": { "$ref": "#/entities/CustomCrop" },
+      "description": "User-imported or custom crop records owned by userId."
+    },
+    "/users/{userId}/diseases/{diseaseId}": {
+      "schema": { "$ref": "#/entities/CustomDisease" },
+      "description": "User-added crop pathology records owned by userId."
+    },
+    "/users/{userId}/soils/{soilId}": {
+      "schema": { "$ref": "#/entities/CustomSoil" },
+      "description": "User-added regional soil profiles owned by userId."
+    },
+    "/users/{userId}/marketPrices/{priceId}": {
+      "schema": { "$ref": "#/entities/CustomMarketPrice" },
+      "description": "User-added APMC market price entries owned by userId."
+    },
+    "/users/{userId}/savedPlaces/{placeId}": {
+      "schema": { "$ref": "#/entities/SavedPlace" },
+      "description": "User-saved Google Maps agricultural locations and field notes."
+    }
+  }
+}

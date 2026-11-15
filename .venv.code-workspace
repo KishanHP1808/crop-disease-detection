@@ -1,0 +1,28 @@
+{
+	"folders": [
+		{
+			"path": ".venv"
+		},
+		{
+			"path": "__pycache__"
+		},
+		{
+			"path": "agriguard_backend"
+		},
+		{
+			"path": "api"
+		},
+		{
+			"path": "media"
+		},
+		{
+			"path": "static"
+		},
+		{
+			"path": "staticfiles"
+		},
+		{
+			"path": "templates"
+		}
+	]
+}

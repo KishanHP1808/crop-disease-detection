@@ -1,0 +1,6 @@
+{
+  "name": "AgriGuard Dataset Studio",
+  "description": "Indian agricultural crop, disease, regional soil, and APMC market dataset catalog with CSV, JSON, and Markdown bulk importer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
