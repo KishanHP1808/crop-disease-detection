@@ -1,0 +1,9 @@
+.venv/
+.git/
+.pytest_cache/
+__pycache__/
+*.pyc
+data/
+notebooks/
+tests/
+AI-Based Automated Urban Parcel Mapping and Cadastral Feature Extraction Using Drone Imagery/

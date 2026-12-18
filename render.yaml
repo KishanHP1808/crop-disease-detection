@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: crop-disease-ml-inference
+    env: python
+    buildCommand: "pip install --no-cache-dir -r requirements-deploy.txt"
+    startCommand: "python -m src.web_demo --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11

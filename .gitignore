@@ -1,0 +1,27 @@
+# Local Conda / Python virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Unrelated local workspace artifact folder
+AI-Based Automated Urban Parcel Mapping and Cadastral Feature Extraction Using Drone Imagery/
+
+# Raw Kaggle datasets & extracted caches (place locally in data/)
+data/*
+!data/README.md
+
+# Large model checkpoints (>100MB exceeds GitHub limit; mount volume or use git add -f for <100MB checkpoints)
+models/*
+!models/README.md
+
+# OS / IDE / logs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

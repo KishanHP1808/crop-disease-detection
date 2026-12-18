@@ -1,0 +1,19 @@
+name: crop-disease-gpu
+channels:
+  - main
+  - nodefaults
+dependencies:
+  - python=3.14
+  - pytorch=2.15.0=*cuda130*
+  - torchvision=0.29.2=*cuda130*
+  - pillow
+  - numpy
+  - pandas
+  - scikit-learn
+  - matplotlib
+  - seaborn
+  - tqdm
+  - ipykernel
+  - nbformat
+  - jupyter
+  - pytest

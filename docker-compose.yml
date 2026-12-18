@@ -1,0 +1,12 @@
+services:
+  crop-disease-ui:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - PORT=8501
+      - HOST=0.0.0.0
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+    restart: unless-stopped
