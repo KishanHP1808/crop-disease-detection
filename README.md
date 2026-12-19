@@ -24,7 +24,8 @@ c:\crop disease detection\
 ├── notebooks\
 │   ├── 01_plantvillage_multi_crop_improved.ipynb   # Upgraded 15-class / multi-crop PlantVillage pipeline
 │   ├── 02_tomato_leaf_disease_improved.ipynb       # Upgraded Tomato leaf train/val pipeline + baseline comparison
-│   └── 03_inference_and_finetune_on_trained.ipynb  # Run predictions, evaluate, or fine-tune existing trained models
+│   ├── 03_inference_and_finetune_on_trained.ipynb  # Run predictions, evaluate, or fine-tune existing trained models
+│   └── crop_disease_colab_training.ipynb           # Self-contained Google Colab T4 GPU training notebook
 ├── src\
 │   ├── dataset.py                                  # Dataset discovery, zip extraction, integrity checks, stratified splits
 │   ├── model.py                                    # DenseNet121 / EfficientNet-B0 / ConvNeXt-Tiny / ResNet50 + checkpoint adaptation
@@ -90,7 +91,10 @@ c:\crop disease detection\data\
 ```
 Open `http://127.0.0.1:8501/` in your browser, choose any trained model in `models/`, and upload a leaf image.
 
-### Run the Jupyter Notebooks
+### Run in Google Colab (T4 GPU)
+Upload `notebooks/crop_disease_colab_training.ipynb` to [Google Colab](https://colab.research.google.com/), switch runtime to **T4 GPU**, choose your dataset mode (`kaggle_download`, `upload_zip`, or `google_drive`), and run all cells. Extract the downloaded `trained_model_<run_name>.zip` into `models\` to use it locally.
+
+### Run the Jupyter Notebooks Locally
 Launch Jupyter with the project kernel (`crop-disease-venv`) and execute:
 1. `notebooks/01_plantvillage_multi_crop_improved.ipynb`
 2. `notebooks/02_tomato_leaf_disease_improved.ipynb`
