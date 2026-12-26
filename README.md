@@ -25,6 +25,7 @@ c:\crop disease detection\
 │   ├── 01_plantvillage_multi_crop_improved.ipynb   # Upgraded 15-class / multi-crop PlantVillage pipeline
 │   ├── 02_tomato_leaf_disease_improved.ipynb       # Upgraded Tomato leaf train/val pipeline + baseline comparison
 │   ├── 03_inference_and_finetune_on_trained.ipynb  # Run predictions, evaluate, or fine-tune existing trained models
+│   ├── 04_plantvillage_38class_cnn_improved.ipynb  # Upgraded 38-class PlantVillage CNN transfer-learning pipeline
 │   └── crop_disease_colab_training.ipynb           # Self-contained Google Colab T4 GPU training notebook
 ├── src\
 │   ├── dataset.py                                  # Dataset discovery, zip extraction, integrity checks, stratified splits
@@ -37,6 +38,14 @@ c:\crop disease detection\
 └── tests\
     └── test_pipeline.py                            # Automated test suite
 ```
+
+---
+
+## Included Trained Model (`models/plantvillage_38_efficientnet_b0/`)
+
+Trained on the 38-class PlantVillage `color` dataset (54,305 images; 80/10/10 stratified split) using `EfficientNet-B0` (`4.06M` params, `15.8 MB` checkpoint) on an NVIDIA GeForce RTX 3050 GPU:
+- **Best Validation Accuracy**: `99.87%` (`val_macro_f1 = 99.82%`, epoch 8)
+- **Held-Out Test Accuracy**: `99.71%` (`test_macro_f1 = 99.58%`, `test_weighted_f1 = 99.71%`)
 
 ---
 

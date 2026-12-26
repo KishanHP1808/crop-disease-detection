@@ -182,7 +182,7 @@ def plot_confusion_matrix(
         return
     labels = list(range(len(class_names)))
     cm = confusion_matrix(y_true, y_pred, labels=labels)
-    side = max(7, min(18, int(len(class_names) * 0.85)))
+    side = max(8, min(22, int(len(class_names) * 0.58)))
     fig, ax = plt.subplots(figsize=(side, side))
     sns.heatmap(
         cm,
@@ -194,9 +194,12 @@ def plot_confusion_matrix(
         yticklabels=class_names,
         ax=ax,
     )
+    tick_size = 7 if len(class_names) > 25 else 9
     ax.set_title(title)
     ax.set_ylabel("Actual")
     ax.set_xlabel("Predicted")
+    ax.tick_params(axis="x", labelsize=tick_size)
+    ax.tick_params(axis="y", labelsize=tick_size)
     plt.xticks(rotation=45, ha="right")
     plt.yticks(rotation=0)
     fig.tight_layout()
@@ -442,6 +445,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--warmup-lr", type=float, default=1e-3)
     parser.add_argument("--finetune-lr", type=float, default=2e-4)
     parser.add_argument("--patience", type=int, default=4)
+    parser.add_argument("--val-size", type=float, default=0.15)
+    parser.add_argument("--test-size", type=float, default=0.15)
+    parser.add_argument("--num-workers", type=int, default=None)
     parser.add_argument("--resume", type=str, default=None, help="Path to existing trained .pt checkpoint to resume/fine-tune")
     parser.add_argument("--no-pretrained", action="store_true", help="Disable ImageNet pretrained weights")
     parser.add_argument("--no-verify", action="store_true", help="Skip initial PIL image verification scan")
@@ -463,6 +469,9 @@ def main() -> None:
         warmup_lr=args.warmup_lr,
         finetune_lr=args.finetune_lr,
         patience=args.patience,
+        val_size=args.val_size,
+        test_size=args.test_size,
+        num_workers=args.num_workers,
         resume_checkpoint=args.resume,
         pretrained=not args.no_pretrained,
         verify_images=not args.no_verify,

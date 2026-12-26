@@ -458,6 +458,7 @@ def create_dataloaders(
         shuffle=True,
         num_workers=num_workers,
         pin_memory=pin_memory,
+        persistent_workers=num_workers > 0,
     )
     val_loader = DataLoader(
         CropLeafDataset(bundle.val_df, transform=eval_tf),
@@ -465,6 +466,7 @@ def create_dataloaders(
         shuffle=False,
         num_workers=num_workers,
         pin_memory=pin_memory,
+        persistent_workers=num_workers > 0,
     )
     test_loader = DataLoader(
         CropLeafDataset(bundle.test_df, transform=eval_tf),
@@ -472,6 +474,7 @@ def create_dataloaders(
         shuffle=False,
         num_workers=num_workers,
         pin_memory=pin_memory,
+        persistent_workers=num_workers > 0,
     )
     return train_loader, val_loader, test_loader
 
