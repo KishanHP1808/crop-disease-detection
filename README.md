@@ -26,6 +26,7 @@ c:\crop disease detection\
 │   ├── 02_tomato_leaf_disease_improved.ipynb       # Upgraded Tomato leaf train/val pipeline + baseline comparison
 │   ├── 03_inference_and_finetune_on_trained.ipynb  # Run predictions, evaluate, or fine-tune existing trained models
 │   ├── 04_plantvillage_38class_cnn_improved.ipynb  # Upgraded 38-class PlantVillage CNN transfer-learning pipeline
+│   ├── 05_multicrop_rice_bottlegourd_papaya_potato_maize_improved.ipynb  # Unified 56-class / 17-crop notebook (Rice, Bottle Gourd, Papaya, Potato, Maize + PlantVillage)
 │   └── crop_disease_colab_training.ipynb           # Self-contained Google Colab T4 GPU training notebook
 ├── src\
 │   ├── dataset.py                                  # Dataset discovery, zip extraction, integrity checks, stratified splits
@@ -41,8 +42,21 @@ c:\crop disease detection\
 
 ---
 
-## Included Trained Model (`models/plantvillage_38_efficientnet_b0/`)
+## Included Trained Models
 
+### 1. `models/multicrop_56_efficientnet_b0/` (Latest — 56 Classes / 17 Crops)
+Adapted directly from `plantvillage_38_efficientnet_b0` (`358` tensors transferred + 38 shared class output rows aligned) and trained on **62,574** deduplicated RGB images (80/10/10 stratified split) using `EfficientNet-B0` (`4.08M` params, `15.85 MB` checkpoint) with `--max-class-weight 6.0` on an NVIDIA GeForce RTX 3050 GPU (`1409.55s`):
+- **Best Validation Accuracy**: `99.47%` (`val_macro_f1 = 95.06%`, epoch 9)
+- **Held-Out Test Accuracy**: `99.46%` (`test_macro_f1 = 92.62%`, `test_weighted_f1 = 99.44%`)
+- **Per-Crop Held-Out Highlights**:
+  - `Rice` (5 classes, 629 test, deduplicated `sharmin3/Rice-Leaf-Disease`): `100.00%` macro-F1
+  - `Potato` (3 classes, 215 test, PlantVillage): `100.00%` macro-F1
+  - `Corn_(maize)` (4 classes, 385 test, PlantVillage): `100.00%` macro-F1
+  - `Tomato` (10 classes, 1,817 test, PlantVillage): `100.00%` macro-F1
+  - `Papaya` (5 classes, 102 test, deduplicated `Project-AgML/papaya_leaf_disease_detection`): `95.66%` macro-F1 (`96.08%` weighted recall)
+  - `Bottle_Gourd` (8 classes, 95 test, deduplicated `InriaXagriscienceFM/bottle_gourd_a_for_of_bottle_g_classification`): `51.13%` macro-F1 (`69.47%` weighted recall; limited by rare classes such as `Angular_Leaf_Spot` with only 14 unique images total / 1 test sample)
+
+### 2. `models/plantvillage_38_efficientnet_b0/` (38 Classes / 14 Crops)
 Trained on the 38-class PlantVillage `color` dataset (54,305 images; 80/10/10 stratified split) using `EfficientNet-B0` (`4.06M` params, `15.8 MB` checkpoint) on an NVIDIA GeForce RTX 3050 GPU:
 - **Best Validation Accuracy**: `99.87%` (`val_macro_f1 = 99.82%`, epoch 8)
 - **Held-Out Test Accuracy**: `99.71%` (`test_macro_f1 = 99.58%`, `test_weighted_f1 = 99.71%`)

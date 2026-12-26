@@ -240,7 +240,7 @@ def test_multipart_form_parser_python314_compatible() -> None:
 def test_notebooks_are_valid_nbformat_json() -> None:
     nb_dir = Path(__file__).resolve().parent.parent / "notebooks"
     nb_files = sorted(nb_dir.glob("*.ipynb"))
-    assert len(nb_files) == 5
+    assert len(nb_files) == 6
     for nb_path in nb_files:
         data = json.loads(nb_path.read_text(encoding="utf-8"))
         assert data["nbformat"] == 4

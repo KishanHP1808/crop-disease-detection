@@ -65,6 +65,7 @@ class TrainConfig:
     seed: int = 42
     pretrained: bool = True
     use_class_weights: bool = True
+    max_class_weight: Optional[float] = None
     resume_checkpoint: Optional[str] = None
     selected_classes: Optional[List[str]] = None
     num_workers: Optional[int] = None
@@ -244,11 +245,14 @@ def train_and_evaluate(
         device=device,
     )
 
-    weight_tensor = (
-        torch.tensor(bundle.class_weights, dtype=torch.float32, device=device)
-        if cfg.use_class_weights
-        else None
-    )
+    if cfg.use_class_weights:
+        cw = np.array(bundle.class_weights, dtype=np.float32)
+        if cfg.max_class_weight is not None and cfg.max_class_weight > 0:
+            cw = np.clip(cw, a_min=0.25, a_max=float(cfg.max_class_weight))
+            cw = cw / float(np.mean(cw))
+        weight_tensor = torch.tensor(cw, dtype=torch.float32, device=device)
+    else:
+        weight_tensor = None
     criterion = nn.CrossEntropyLoss(weight=weight_tensor, label_smoothing=cfg.label_smoothing)
     scaler = torch.amp.GradScaler("cuda") if device.type == "cuda" else None
 
@@ -451,6 +455,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--resume", type=str, default=None, help="Path to existing trained .pt checkpoint to resume/fine-tune")
     parser.add_argument("--no-pretrained", action="store_true", help="Disable ImageNet pretrained weights")
     parser.add_argument("--no-verify", action="store_true", help="Skip initial PIL image verification scan")
+    parser.add_argument("--max-class-weight", type=float, default=None, help="Optional cap on balanced class weights to stabilize rare classes")
     parser.add_argument("--seed", type=int, default=42)
     return parser.parse_args()
 
@@ -474,6 +479,7 @@ def main() -> None:
         num_workers=args.num_workers,
         resume_checkpoint=args.resume,
         pretrained=not args.no_pretrained,
+        max_class_weight=args.max_class_weight,
         verify_images=not args.no_verify,
         seed=args.seed,
     )
